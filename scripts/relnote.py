@@ -8,12 +8,12 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-VERSION = "v0.3.8"
+VERSION = "v0.3.9"
 URL = (
     "https://github.com/loki-inu/relnote/releases/download/"
     f"{VERSION}/relnote.pyz"
 )
-EXPECTED_SHA256 = "49a485a39a7f6642e5677177784d5c24e6fb8734a8f17a33a715b12bb9195a69"
+EXPECTED_SHA256 = "207f0c2e7cbc9d462920ee2f8e564ca6894a080d26febd4767da175b960ee16d"
 
 
 def cache_path() -> Path:
@@ -53,7 +53,7 @@ def download(dest: Path) -> None:
     try:
         with os.fdopen(fd, "wb") as out:
             request = urllib.request.Request(
-                URL, headers={"User-Agent": "relnote-mash/0.3.8"}
+                URL, headers={"User-Agent": "relnote-mash/0.3.9"}
             )
             with urllib.request.urlopen(request, timeout=120) as response:
                 while True:
